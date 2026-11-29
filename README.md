@@ -116,19 +116,19 @@ answers within aviation tolerance (4492/4500), 98.6% of images with all 9 answer
 `cockpit2/results/router_eval/router_questions_blind2/`): rules then Qwen 52/60 (86.7%) vs Qwen alone
 49/60 (81.7%); 38/60 answered by rules, all correct; median routing time 0.10 ms vs 4.7 s on CPU.
 
-**Radar**, `radar2/scripts/radar_eval.py`, 120 questions from test images (20 per type, seed 2),
-default settings (mobile OCR models on crops), CPU (`radar2/outputs/radar_eval/mobile_crops_n20_seed2/`):
+**Radar**, `radar2/scripts/radar_eval.py`, final test: 300 questions from test images (50 per type,
+seed 3), default settings since v1.1-esa (medium OCR models + `labels` mode), CPU
+(`radar2/outputs/radar_eval/medium_labels_n50_seed3/`):
 
 | Count | Altitude | Heading | Quadrant | Yes/no | Callsign | All | Median time |
 |---|---|---|---|---|---|---|---|
-| 19/20 | 12/20 | 13/20 | 18/20 | 20/20 | 18/20 (lenient) | 83/120 (69.2%) | 3.5 s/question |
+| 49/50 | 46/50 | 41/50 | 42/50 | 47/50 | 42/50 (lenient) | 267/300 (89.0%) | 15.4 s/question |
 
-- Medium OCR models on crops: 86/120 (71.7%) at 10.8 s/question. The rule set before the run
-  (better on altitude+heading AND under 10 s) was not met, so mobile stays the default.
-- The radar module as received before the speed work (medium models, full image): 31/60 at 28.9 s/question
-  on an earlier 60-question sample (seed 0).
-- Yes/no: 19 of the 20 sampled questions had the answer "no" (about 75% of the dataset's yes/no answers
-  are "no"), so 20/20 is weaker evidence than it looks.
+- Strict callsign scoring gives 234/300 (78.0%); the five other question types: 225/250 (90.0%).
+- Fast mode (mobile OCR models on crops), same 300 questions: 257/300 (85.7%) at 5.8 s/question.
+- The radar module as received before the accuracy and speed work: 31/60 at 28.9 s/question on an
+  earlier 60-question sample (seed 0).
+- Yes/no: 16 of the 50 sampled questions had the answer "yes", so always answering "no" would score 68%.
 - Callsign is scored leniently (correct callsign among those listed): the "selected aircraft" in these
   questions is not marked in the image.
 
